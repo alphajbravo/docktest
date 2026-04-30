@@ -6,3 +6,16 @@ services:
       NODE_ENV: dev
     ports:
       - 4444:4444
+    restart: unless-stopped
+    volumes:
+      - dockerbackup:/home/db
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./server.js
+          target: /app/server.js
+          initial_sync: true
+
+volumes:
+  dockerbackup:
+    external: true

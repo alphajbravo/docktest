@@ -5,7 +5,7 @@ const server = http.createServer((req, res) => {
   res.end('Hello, World!\n');
 });
 
-const PORT = 3000;
+const PORT = 4444;
 server.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
